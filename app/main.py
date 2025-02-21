@@ -7,9 +7,18 @@ import subprocess
 import tempfile
 import logging
 import os
+from dotenv import load_dotenv
 
-app = FastAPI()
+load_dotenv()
 
+PREFIX = os.getenv("PREFIX", "/")
+
+app = FastAPI(
+    root_path=PREFIX,
+    openapi_url="/openapi.json",
+    docs_url="/docs",
+    redoc_url="/redoc"
+)
 
 class ConvertRequest(BaseModel):
     input_text: str
