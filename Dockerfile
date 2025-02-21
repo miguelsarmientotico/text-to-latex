@@ -16,6 +16,7 @@ COPY ./requirements.txt /file-conversion-service/requirements.txt
 
 RUN pip install --no-cache-dir --upgrade -r /file-conversion-service/requirements.txt
 
+COPY .env /file-conversion-service/.env
 COPY ./app /file-conversion-service/app
 
 EXPOSE 8000
